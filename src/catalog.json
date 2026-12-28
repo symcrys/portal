@@ -1,0 +1,218 @@
+{
+ "topics": [
+  {
+   "id": "point",
+   "en": "Point Symmetry & Crystal Forms",
+   "de": "Punktsymmetrie & Kristallformen"
+  },
+  {
+   "id": "periodic",
+   "en": "Lattices, Plane & Space Groups",
+   "de": "Gitter, Ebenen- & Raumgruppen"
+  },
+  {
+   "id": "diffraction",
+   "en": "Diffraction & Reciprocal Space",
+   "de": "Beugung & reziproker Raum"
+  },
+  {
+   "id": "tensors",
+   "en": "Anisotropy & Physical Properties",
+   "de": "Anisotropie & physikalische Eigenschaften"
+  },
+  {
+   "id": "magnetic",
+   "en": "Magnetic Symmetry & Ferroics",
+   "de": "Magnetische Symmetrie & Ferroika"
+  }
+ ],
+ "assets": {
+  "stereography": "icons/stereographic-projection.svg",
+  "planeGroups": "icons/plane-groups.svg",
+  "birss": "icons/birss.svg"
+ },
+ "projects": [
+  {
+   "id": "stereography",
+   "sections": [
+    "teaching"
+   ],
+   "topics": [
+    "point",
+    "tensors"
+   ],
+   "status": "published",
+   "title": {
+    "en": "Stereographic Projection",
+    "de": "Stereographische Projektion"
+   },
+   "desc": {
+    "en": "The 32 crystal classes, crystal forms and linked 3D constructions.",
+    "de": "Die 32 Kristallklassen, Kristallformen und gekoppelte 3D-Konstruktionen."
+   },
+   "visual": {
+    "asset": "stereography",
+    "alt": {
+     "en": "Icon: stereogram with a twofold axis",
+     "de": "Zeichen: Stereogramm mit zweizähliger Achse"
+    }
+   },
+   "resources": [
+    {
+     "kind": "app",
+     "lang": "de",
+     "url": "https://manganite.github.io/stereography/"
+    },
+    {
+     "kind": "script",
+     "lang": "de",
+     "url": "https://manganite.github.io/stereography/skript.html"
+    },
+    {
+     "kind": "quiz",
+     "lang": "de",
+     "url": "https://manganite.github.io/stereography/quiz.html"
+    },
+    {
+     "kind": "help",
+     "lang": "de",
+     "url": "https://manganite.github.io/stereography/hilfe.html"
+    }
+   ]
+  },
+  {
+   "id": "plane-groups",
+   "sections": [
+    "teaching"
+   ],
+   "topics": [
+    "periodic",
+    "point"
+   ],
+   "status": "published",
+   "title": {
+    "en": "Symmetry in the Plane",
+    "de": "Symmetrie in der Ebene"
+   },
+   "desc": {
+    "en": "The 17 plane groups, symmetry elements, Wyckoff positions and patterns.",
+    "de": "Die 17 Ebenengruppen, Symmetrieelemente, Wyckoff-Positionen und Muster."
+   },
+   "visual": {
+    "asset": "planeGroups",
+    "alt": {
+     "en": "Icon: lattice with flags",
+     "de": "Zeichen: Gitter mit Fähnchen"
+    }
+   },
+   "resources": [
+    {
+     "kind": "app",
+     "lang": "de",
+     "url": "https://manganite.github.io/plane-groups/"
+    },
+    {
+     "kind": "script",
+     "lang": "de",
+     "url": "https://manganite.github.io/plane-groups/skript.html"
+    },
+    {
+     "kind": "quiz",
+     "lang": "de",
+     "url": "https://manganite.github.io/plane-groups/quiz.html"
+    },
+    {
+     "kind": "help",
+     "lang": "de",
+     "url": "https://manganite.github.io/plane-groups/hilfe.html"
+    }
+   ]
+  },
+  {
+   "id": "birss",
+   "sections": [
+    "tools"
+   ],
+   "topics": [
+    "tensors",
+    "magnetic"
+   ],
+   "status": "published",
+   "title": {
+    "en": "The Birss App",
+    "de": "The Birss App"
+   },
+   "desc": {
+    "en": "Determine symmetry-allowed susceptibility tensor components and simulate second-harmonic generation for the 32 crystallographic and 122 magnetic point groups.",
+    "de": "Symmetrieerlaubte Suszeptibilitätstensoren bestimmen und Frequenzverdopplung für die 32 kristallographischen und 122 magnetischen Punktgruppen simulieren."
+   },
+   "detail": {
+    "en": "Electric dipole · Magnetic dipole · Electric quadrupole · SHG polarimetry · Tensor tables",
+    "de": "Elektrischer Dipol · Magnetischer Dipol · Elektrischer Quadrupol · SHG-Polarimetrie · Tensortabellen"
+   },
+   "visual": {
+    "asset": "birss",
+    "alt": {
+     "en": "Icon: polar diagram with four lobes",
+     "de": "Zeichen: Polardiagramm mit vier Keulen"
+    }
+   },
+   "resources": [
+    {
+     "kind": "tool",
+     "lang": "en",
+     "url": "https://manganite.github.io/birss-app/"
+    },
+    {
+     "kind": "source",
+     "label": {
+      "en": "GitHub",
+      "de": "GitHub"
+     },
+     "url": "https://github.com/manganite/birss-app"
+    },
+    {
+     "kind": "reference",
+     "label": {
+      "en": "Reference tables",
+      "de": "Referenztabellen"
+     },
+     "url": "https://github.com/manganite/birss-app/tree/main/birss-tables"
+    }
+   ]
+  },
+  {
+   "id": "symcrys-library",
+   "sections": [
+    "library"
+   ],
+   "topics": [
+    "point",
+    "periodic",
+    "diffraction",
+    "tensors",
+    "magnetic"
+   ],
+   "status": "published",
+   "title": {
+    "en": "symcrys Library",
+    "de": "symcrys-Bibliothek"
+   },
+   "desc": {
+    "en": "Rust core with Python and TypeScript bindings; crystallographic symmetry and property tensors.",
+    "de": "Rust-Kern mit Python- und TypeScript-Bindings für kristallographische Symmetrie und Eigenschaftstensoren."
+   },
+   "resources": [
+    {
+     "kind": "documentation",
+     "lang": "en",
+     "url": "https://manganite.github.io/symcrys/"
+    },
+    {
+     "kind": "source",
+     "url": "https://github.com/manganite/symcrys"
+    }
+   ]
+  }
+ ]
+}

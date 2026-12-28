@@ -1,0 +1,7 @@
+# First version: not yet indexed by search engines. no-transform: otherwise Cloudflare inserts the web analytics
+# script into every page.
+/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>try{const t=localStorage.getItem('symcrys-portal-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch{}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-en="symcrys — Crystallography, Symmetry &amp; Material Properties" data-de="symcrys — Kristallographie, Symmetrie &amp; Materialeigenschaften">symcrys — Crystallography, Symmetry &amp; Material Properties</title>
+<meta name="description" content="Interactive crystallography resources for university teaching, scientific tools for symmetry analysis and physical properties, and the symcrys open-source library.">
+<link rel="icon" type="image/svg+xml" href="icons/symcrys.svg">
+<style>
+/* Colours and type: symcrys/.github DESIGN.md */
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/ibm-plex-sans-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/ibm-plex-sans-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/source-serif-4-latin-500-normal.woff2) format('woff2')}
+:root{
+  color-scheme:light;
+  --navy:#12304d;
+  --sky:#8cc4ff;
+  --bg:#f3f5f7;
+  --surface:#fff;
+  --soft:#eef1f4;
+  --ink:#15202b;
+  --muted:#586472;
+  --line:#d2d9e0;
+  --link:#12304d;
+  --control:#12304d;
+  --control-ink:#fff;
+  --focus:#12304d;
+  --sans:'IBM Plex Sans',system-ui,sans-serif;
+  --serif:'Source Serif 4',Georgia,serif;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0e1318;
+  --surface:#151c23;
+  --soft:#1d262f;
+  --ink:#e5ebf1;
+  --muted:#98a6b4;
+  --line:#2a3541;
+  --link:#8cc4ff;
+  --control:#e5ebf1;
+  --control-ink:#0e1318;
+  --focus:#e5ebf1;
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme]){
+  color-scheme:dark;
+  --bg:#0e1318;
+  --surface:#151c23;
+  --soft:#1d262f;
+  --ink:#e5ebf1;
+  --muted:#98a6b4;
+  --line:#2a3541;
+  --link:#8cc4ff;
+  --control:#e5ebf1;
+  --control-ink:#0e1318;
+  --focus:#e5ebf1;
+}}
+html{scroll-padding-top:80px}
+@media(max-width:700px){html{scroll-padding-top:100px}}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font:16px/1.55 var(--sans);
+}
+a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
+.brand,.icon-btn,.button,nav a,.install{text-decoration:none}
+.math{font-family:var(--serif);font-weight:500}
+a:hover{text-decoration:underline}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,summary:focus-visible{
+  outline:3px solid var(--focus);
+  outline-offset:4px;
+}
+button:disabled{cursor:default}
+.wrap{width:min(1120px,calc(100% - 48px));margin:auto}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+header{
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:var(--navy);
+  color:#fff;
+}
+header a:focus-visible,header button:focus-visible,.hero a:focus-visible,.code-box button:focus-visible{outline-color:#fff}
+.header-inner{
+  min-height:68px;
+  display:flex;
+  align-items:center;
+  gap:28px;
+  justify-content:space-between;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:#fff;
+  font-size:22px;
+  font-weight:700;
+  letter-spacing:-.02em;
+  white-space:nowrap;
+}
+.brand:hover{text-decoration:none}
+.brand img{width:35px;height:35px}
+.brand b{color:var(--sky);font-weight:700}
+
+nav{
+  display:flex;
+  align-items:center;
+  gap:24px;
+  font-size:14px;
+  font-weight:600;
+}
+nav a{color:#d5e2ee;padding:8px 0}
+nav a:hover{color:#fff;text-decoration:underline}
+
+.controls{display:flex;align-items:center;gap:9px}
+.icon-btn{
+  display:grid;
+  place-items:center;
+  min-width:36px;
+  height:36px;
+  background:var(--surface);
+  color:var(--ink);
+  border:1px solid var(--line);
+  border-radius:7px;
+  font-size:13px;
+  font-weight:600;
+}
+.icon-btn:hover{background:var(--soft);text-decoration:none}
+header .icon-btn{background:transparent;color:#fff;border-color:#48698a}
+header .icon-btn:hover{background:#244666}
+.icon-btn svg{width:18px;height:18px}
+
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+.hero{
+  background:var(--navy);
+  color:#fff;
+  border-radius:13px;
+  margin-top:28px;
+  overflow:hidden;
+  position:relative;
+  isolation:isolate;
+  padding:28px 34px 30px;
+}
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:0 0 0 auto;
+  width:47%;
+  background:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22800%200%20480%20320%22%3E%3Cpolygon%20points%3D%221000.0%2C13.0%201340.0%2C13.0%201170.0%2C307.4%20830.0%2C307.4%22%20fill%3D%22%23143453%22%2F%3E%3Cpath%20d%3D%22M1000.0%2013.0L1340.0%2013.0M1000.0%2013.0L830.0%20307.4M830.0%20307.4L1170.0%20307.4M1340.0%2013.0L1170.0%20307.4%22%20fill%3D%22none%22%20stroke%3D%22%231a3f62%22%20stroke-width%3D%226.6%22%2F%3E%3Cpolygon%20points%3D%221039.5%2C13.0%201019.7%2C-21.2%20980.3%2C-21.2%20960.5%2C13.0%20980.3%2C47.2%201019.7%2C47.2%22%20fill%3D%22%231a3f62%22%2F%3E%3Cpolygon%20points%3D%22869.5%2C307.4%20849.7%2C273.3%20810.3%2C273.3%20790.5%2C307.4%20810.3%2C341.6%20849.7%2C341.6%22%20fill%3D%22%231a3f62%22%2F%3E%3Cpolygon%20points%3D%221209.5%2C307.4%201189.7%2C273.3%201150.3%2C273.3%201130.5%2C307.4%201150.3%2C341.6%201189.7%2C341.6%22%20fill%3D%22%231a3f62%22%2F%3E%3Cpolygon%20points%3D%221199.4%2C94.1%201140.6%2C94.1%201170.0%2C145.1%22%20fill%3D%22%231a3f62%22%2F%3E%3Cpolygon%20points%3D%22970.6%2C226.3%201029.4%2C226.3%201000.0%2C175.3%22%20fill%3D%22%231a3f62%22%2F%3E%3Cpath%20d%3D%22M944.4%20177.2Q899.6%20186.8%20885.6%20143.2Q930.4%20133.6%20944.4%20177.2Z%22%20fill%3D%22%231a3f62%22%2F%3E%3Cpath%20d%3D%22M1284.4%20177.2Q1239.6%20186.8%201225.6%20143.2Q1270.4%20133.6%201284.4%20177.2Z%22%20fill%3D%22%231a3f62%22%2F%3E%3Cpath%20d%3D%22M1170.0%20-21.0Q1200.7%2013.0%201170.0%2047.0Q1139.3%2013.0%201170.0%20-21.0Z%22%20fill%3D%22%231a3f62%22%2F%3E%3Cpath%20d%3D%22M1000.0%20273.4Q1030.7%20307.4%201000.0%20341.4Q969.3%20307.4%201000.0%20273.4Z%22%20fill%3D%22%231a3f62%22%2F%3E%3Cpath%20d%3D%22M1114.4%20143.2Q1100.4%20186.8%201055.6%20177.2Q1069.6%20133.6%201114.4%20143.2Z%22%20fill%3D%22%231a3f62%22%2F%3E%3C%2Fsvg%3E') center right/cover no-repeat;
+  z-index:-1;
+  mask-image:linear-gradient(to right,transparent,#000 30%);
+}
+.hero-brand{display:flex;align-items:center;gap:14px}
+.hero-brand img{width:61px;height:61px}
+.hero h1{
+  font-size:clamp(39px,5.5vw,58px);
+  line-height:1;
+  margin:0;
+  letter-spacing:-.025em;
+  font-weight:700;
+}
+.hero h1 span{color:#8cc4ff}
+.hero h2{
+  font-size:clamp(20px,2.4vw,29px);
+  font-weight:600;
+  margin:17px 0 5px;
+  letter-spacing:-.025em;
+}
+.hero p{font-size:15px;color:#d5e2ee;margin:0;max-width:620px}
+
+/* ==========================================================================
+   Sections & Tabs
+   ========================================================================== */
+.section{padding:30px 0;scroll-margin-top:75px}
+.section+.section{border-top:1px solid var(--line)}
+.section-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:16px;
+}
+.section h2{
+  font-size:25px;
+  line-height:1.24;
+  letter-spacing:-.025em;
+  margin:0 0 4px;
+}
+.section-head p,.library-copy p{margin:0;color:var(--muted);font-size:15px}
+
+.tabs{
+  display:flex;
+  gap:3px;
+  flex-wrap:wrap;
+  padding:4px;
+  background:var(--soft);
+  border:1px solid var(--line);
+  border-radius:8px;
+  align-self:center;
+}
+.tabs button{
+  background:transparent;
+  border:0;
+  border-radius:5px;
+  padding:7px 11px;
+  font-size:13px;
+  font-weight:600;
+  color:var(--muted);
+}
+.tabs button[aria-pressed="true"]{
+  background:var(--control);
+  color:var(--control-ink);
+}
+
+.button{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:8px 13px;
+  border-radius:6px;
+  background:var(--control);
+  color:var(--control-ink);
+  font-size:13px;
+  font-weight:600;
+  text-decoration:none;
+  line-height:1.35;
+  min-height:36px;
+}
+.button:hover{filter:brightness(1.15);text-decoration:none}
+:root[data-theme="dark"] .button:hover{filter:brightness(.9)}
+
+.demo-pill{
+  display:inline-block;
+  margin-left:7px;
+  padding:1px 6px;
+  border-radius:4px;
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:.03em;
+  text-transform:uppercase;
+  vertical-align:middle;
+  background:var(--soft);
+  color:var(--muted);
+  border:1px solid var(--line);
+}
+
+/* ==========================================================================
+   Teaching: Self-Scaling Grid (2-col horizontal -> 3-col compact for 5+)
+   ========================================================================== */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+}
+.project{
+  display:grid;
+  grid-template-columns:145px minmax(0,1fr);
+  grid-template-rows:1fr auto;
+  overflow:hidden;
+  min-height:216px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--surface);
+}
+.art{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  background:var(--soft);
+  padding:12px;
+  border-right:1px solid var(--line);
+  grid-column:1;
+  grid-row:1/3;
+}
+.art img{
+  width:100%;
+  max-width:112px;
+  height:auto;
+  display:block;
+}
+.art small{
+  font:12px/1.35 ui-monospace,SFMono-Regular,Consolas,monospace;
+  color:var(--muted);
+  text-align:center;
+}
+.project-body{
+  padding:18px 18px 12px;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+}
+.project h3,.tool h3{
+  margin:0 0 6px;
+  font-size:18px;
+  letter-spacing:-.015em;
+  line-height:1.25;
+}
+.project p,.tool p{
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.5;
+  margin:0 0 14px;
+}
+.project-body .button{margin-top:auto}
+.project-links{
+  grid-column:2;
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  align-items:center;
+  padding:10px 18px;
+  border-top:1px solid var(--line);
+  font-size:13px;
+  font-weight:600;
+}
+.project-links small{
+  color:var(--muted);
+  font-size:10px;
+  font-weight:600;
+}
+
+/* Auto-compact 3-column mode when 5+ app cards are present */
+#apps:has(> :nth-child(5)){
+  grid-template-columns:repeat(3,minmax(0,1fr));
+}
+#apps:has(> :nth-child(5)) .project{
+  grid-template-columns:1fr;
+  grid-template-rows:auto 1fr auto;
+  min-height:0;
+}
+#apps:has(> :nth-child(5)) .art{
+  grid-column:1;
+  grid-row:1;
+  flex-direction:row;
+  justify-content:space-between;
+  border-right:0;
+  border-bottom:1px solid var(--line);
+  padding:10px 16px;
+}
+#apps:has(> :nth-child(5)) .art img{
+  width:56px;
+  height:56px;
+  max-width:56px;
+}
+#apps:has(> :nth-child(5)) .project-body{
+  padding:15px 16px 12px;
+}
+#apps:has(> :nth-child(5)) .project-links{
+  grid-column:1;
+  padding:10px 16px;
+}
+
+/* Teaching: Resource Lists & Curriculum Topic Groups */
+.resource-list{display:grid;gap:8px}
+.topic-group{display:grid;gap:8px}
+.topic-group+.topic-group{margin-top:14px}
+.topic-heading{
+  margin:0 0 2px;
+  font-size:12px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.05em;
+  color:var(--muted);
+}
+.resource-row{
+  padding:14px 16px;
+  display:flex;
+  align-items:center;
+  gap:16px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:8px;
+  justify-content:space-between;
+}
+.resource-row span{display:block;font-size:13px;color:var(--muted)}
+.resource-row a{font-size:13px;font-weight:600;flex-shrink:0}
+.topic-links{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.topic-links small{color:var(--muted);font-size:10px;font-weight:600}
+
+/* ==========================================================================
+   Scientific Tools: Self-Scaling Grid (1 Banner -> 2-col Grid for 2+)
+   ========================================================================== */
+.tools-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:16px;
+}
+.tool{
+  display:grid;
+  grid-template-columns:1fr 230px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:10px;
+  overflow:hidden;
+}
+.tool--compact{
+  grid-template-columns:1fr;
+}
+.tool-body{
+  padding:21px 24px;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+}
+.tool h3{font-size:21px}
+.tool .detail{font-size:13px;margin-bottom:16px}
+.tool-visual{
+  background:var(--soft);
+  border-left:1px solid var(--line);
+  display:grid;
+  place-items:center;
+  padding:16px;
+  align-content:center;
+  gap:7px;
+}
+.tool-visual img{
+  width:160px;
+  height:160px;
+  object-fit:contain;
+  border-radius:8px;
+}
+.tool-visual small{
+  font-size:11px;
+  color:var(--muted);
+  text-align:center;
+}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.actions>a:not(.button){font-size:13px;font-weight:600}
+
+/* Auto 2-column mode when 2+ scientific tools are present */
+#tools-grid:has(> :nth-child(2)){
+  grid-template-columns:repeat(2,minmax(0,1fr));
+}
+#tools-grid:has(> :nth-child(2)) .tool{
+  grid-template-columns:1fr 140px;
+}
+#tools-grid:has(> :nth-child(2)) .tool--compact{
+  grid-template-columns:1fr;
+}
+#tools-grid:has(> :nth-child(2)) .tool-body{
+  padding:18px 20px;
+  justify-content:flex-start;
+}
+#tools-grid:has(> :nth-child(2)) .tool-body .actions{
+  margin-top:auto;
+}
+#tools-grid:has(> :nth-child(2)) .tool h3{
+  font-size:18px;
+}
+#tools-grid:has(> :nth-child(2)) .tool-visual{
+  padding:12px;
+}
+#tools-grid:has(> :nth-child(2)) .tool-visual img{
+  width:112px;
+  height:112px;
+}
+
+/* ==========================================================================
+   Library
+   ========================================================================== */
+.library{
+  display:grid;
+  grid-template-columns:1fr 1.13fr;
+  gap:32px;
+  align-items:start;
+}
+.library-copy p{margin:8px 0 16px}
+.install-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin-bottom:16px;
+}
+.install{
+  border:1px solid var(--line);
+  background:var(--surface);
+  border-radius:7px;
+  padding:9px 10px;
+  font-size:12px;
+}
+.install strong,.install code{display:block}
+.install code{
+  margin-top:5px;
+  font-size:10px;
+  white-space:nowrap;
+  color:var(--muted);
+}
+.code-box{
+  background:#12304d;
+  color:#d5e2ee;
+  border-radius:9px;
+  overflow:hidden;
+  border:1px solid #274865;
+  min-width:0;
+}
+.code-toolbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid #31516e;
+  background:#173956;
+  padding:7px 9px;
+}
+.code-tabs{display:flex;gap:4px}
+.code-tabs button,.copy{
+  border:0;
+  background:transparent;
+  color:#b7cada;
+  font-size:12px;
+  padding:7px 9px;
+  border-radius:4px;
+}
+.code-tabs button[aria-pressed="true"]{background:#e5ebf1;color:#0e1318}
+.copy:hover{background:#315574}
+.code-box pre{
+  margin:0;
+  min-height:192px;
+  padding:14px 16px;
+  overflow:auto;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  font:12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;
+  tab-size:4;
+}
+.code-box pre:focus-visible{outline:3px solid #fff;outline-offset:-4px}
+.code-box .comment{color:#9db8cf}
+.code-box .str{color:#fff}
+.code-box .kw{color:#8cc4ff}
+
+/* ==========================================================================
+   About & Footer
+   ========================================================================== */
+.about{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:24px;
+  align-items:center;
+}
+.about p{font-size:14px;margin:0;color:var(--muted);max-width:680px}
+footer{
+  background:var(--surface);
+  border-top:1px solid var(--line);
+  padding:22px 0;
+  color:var(--muted);
+  font-size:12px;
+}
+.foot{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.foot a{margin-left:14px}
+.foot>span:nth-of-type(2){flex-basis:100%;order:1;max-width:760px}
+.foot>div a:first-child{margin-left:0}
+
+.hidden,[hidden]{display:none!important}
+.skip{position:absolute;left:-1000px}
+.skip:focus{
+  left:12px;
+  top:10px;
+  z-index:30;
+  background:var(--surface);
+  padding:10px;
+  border-radius:5px;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media(max-width:1040px){
+  .install-grid{grid-template-columns:1fr}
+  .install{display:flex;justify-content:space-between;align-items:center}
+  .install code{margin-top:0}
+}
+@media(max-width:960px){
+  #apps:has(> :nth-child(5)){
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+@media(max-width:900px){
+  .header-inner{gap:14px}
+  nav{gap:13px}
+  .project{grid-template-columns:112px minmax(0,1fr)}
+  .project-body{padding:15px}
+  .project-links{padding:10px 15px;gap:9px}
+  .library{gap:20px}
+}
+@media(max-width:860px){
+  #tools-grid:has(> :nth-child(2)){
+    grid-template-columns:1fr;
+  }
+}
+@media(max-width:700px){
+  .wrap{width:calc(100% - 30px)}
+  .header-inner{min-height:57px;flex-wrap:wrap;gap:5px;padding:9px 0}
+  .brand{font-size:20px}
+  .brand img{width:29px;height:29px}
+  nav{order:3;width:100%;overflow:auto;justify-content:space-between;gap:13px;font-size:13px;padding:0 0 2px}
+  nav a{padding:3px 0}
+  .hero{margin-top:16px;padding:22px 18px;border-radius:10px}
+  .hero::after{width:55%;opacity:.55}
+  .hero-brand img{width:48px;height:48px}
+  .hero h2{margin-top:14px}
+  .hero p{max-width:100%;font-size:14px}
+  .section{padding:24px 0;scroll-margin-top:110px}
+  .section-head{flex-direction:column;gap:10px}
+  .section h2{font-size:23px}
+  .tabs{align-self:flex-start}
+  .grid,.library{grid-template-columns:1fr}
+  .project{grid-template-columns:120px minmax(0,1fr);min-height:190px}
+  .tool{grid-template-columns:1fr 145px}
+  .tool-body{padding:17px}
+  .tool-visual{padding:8px}
+  .tool-visual img{width:100%;height:auto}
+  .tool h3{font-size:18px}
+  .about{grid-template-columns:1fr}
+  .install-grid{grid-template-columns:repeat(3,1fr)}
+  .install{display:block}
+  .install code{margin-top:4px}
+  .foot a{margin:0 12px 0 0}
+}
+@media(max-width:640px){
+  #apps:has(> :nth-child(5)){
+    grid-template-columns:1fr;
+  }
+}
+@media(max-width:460px){
+  .install-grid{grid-template-columns:1fr}
+  .install{display:flex;justify-content:space-between;align-items:center}
+  .install code{margin-top:0}
+}
+@media(max-width:370px){
+  .project{grid-template-columns:90px minmax(0,1fr)}
+  .tool,#tools-grid:has(> :nth-child(2)) .tool{grid-template-columns:1fr}
+  .tool-visual{border-left:0;border-top:1px solid var(--line)}
+  .tool-visual img{max-width:135px}
+  .tabs button{padding:6px 8px}
+  .hero-brand img{width:42px;height:42px}
+}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+<!-- EXTRA_CSS -->
+</style>
+<noscript><style>.tabs,.code-tabs,#language,#theme,#copy,.js-only{display:none!important} .view[hidden]{display:grid!important} .fallback-title{display:block!important}.view+.view{margin-top:20px}</style></noscript>
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to content" data-de="Zum Inhalt springen">Skip to content</a>
+
+<header>
+  <div class="wrap header-inner">
+    <a class="brand" href="#main">
+      <img src="icons/symcrys.svg" alt="" width="512" height="512">
+      <span>sym<b>crys</b></span>
+    </a>
+    <nav aria-label="Main navigation" data-en-label="Main navigation" data-de-label="Hauptnavigation">
+      <a href="#teaching" data-en="Teaching" data-de="Lehre">Teaching</a>
+      <a href="#tools" data-en="Tools" data-de="Werkzeuge">Tools</a>
+      <a href="#library" data-en="Library" data-de="Bibliothek">Library</a>
+      <a href="#about" data-en="About" data-de="Über das Projekt">About</a>
+    </nav>
+    <div class="controls">
+      <button class="icon-btn" id="language" aria-label="DE – auf Deutsch wechseln">DE</button>
+      <button class="icon-btn" id="theme" aria-label="Use dark theme">☾</button>
+      <a class="icon-btn" href="https://github.com/manganite/symcrys" aria-label="symcrys on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.77.6-3.36-1.18-3.36-1.18-.45-1.15-1.11-1.46-1.11-1.46-.91-.62.07-.61.07-.61 1.01.07 1.54 1.03 1.54 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.21-.25-4.53-1.1-4.53-4.92 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0 1 12 6.85c.85 0 1.7.11 2.5.34 1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.83-2.33 4.67-4.55 4.92.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-brand">
+      <img src="icons/symcrys.svg" alt="" width="512" height="512">
+      <h1>sym<span>crys</span></h1>
+    </div>
+    <h2 data-en="Crystallography, symmetry &amp; material properties" data-de="Kristallographie, Symmetrie &amp; Materialeigenschaften">Crystallography, symmetry &amp; material properties</h2>
+    <p data-en="Interactive learning resources, scientific tools and an open-source library — from crystal symmetry to physical properties." data-de="Interaktive Lernmaterialien, wissenschaftliche Werkzeuge und eine Open-Source-Bibliothek – von der Kristallsymmetrie zu den physikalischen Eigenschaften.">Interactive learning resources, scientific tools and an open-source library — from crystal symmetry to physical properties.</p>
+  </section>
+
+  <!-- SEARCH -->
+  <!-- Teaching (data-driven) -->
+  <section class="section" id="teaching">
+    <div class="section-head">
+      <div>
+        <h2 data-en="Teaching" data-de="Lehre">Teaching</h2>
+        <p data-en="Explore symmetry, study the theory and practise with interactive quizzes." data-de="Symmetrie entdecken, Theorie nachlesen und mit interaktiven Quizfragen üben.">Explore symmetry, study the theory and practise with interactive quizzes.</p>
+      </div>
+      <div class="tabs" role="group" aria-label="Teaching resources" data-en-label="Teaching resources" data-de-label="Lernmaterialien">
+        <button data-view="apps" aria-pressed="true" data-en="Apps" data-de="Apps">Apps</button>
+        <button data-view="scripts" aria-pressed="false" data-en="Scripts" data-de="Skripte">Scripts</button>
+        <button data-view="quizzes" aria-pressed="false" data-en="Quizzes" data-de="Quiz">Quizzes</button>
+        <button data-view="topics" aria-pressed="false" data-en="Topics" data-de="Themen">Topics</button>
+      </div>
+    </div>
+    <!-- TEACHING_FILTER -->
+    <div id="apps" class="grid view"><!-- APPS --></div>
+    <div id="scripts" class="resource-list view" hidden><h3 class="fallback-title" data-en="Scripts" data-de="Skripte">Scripts</h3><div class="resource-list" id="scripts-list"><!-- SCRIPTS --></div></div>
+    <div id="quizzes" class="resource-list view" hidden><h3 class="fallback-title" data-en="Quizzes" data-de="Quizfragen">Quizzes</h3><div class="resource-list" id="quizzes-list"><!-- QUIZZES --></div></div>
+    <div id="topics" class="resource-list view" hidden><h3 class="fallback-title" data-en="Topics" data-de="Themen">Topics</h3><div class="resource-list" id="topics-list"><!-- TOPICS --></div></div>
+    <div id="teaching-more" class="more" hidden></div>
+  </section>
+
+  <!-- Scientific Tools (data-driven, self-scaling) -->
+  <section class="section" id="tools">
+    <div class="section-head">
+      <div>
+        <h2 data-en="Scientific Tools" data-de="Wissenschaftliche Werkzeuge">Scientific Tools</h2>
+        <p data-en="Scientific applications for symmetry analysis and the exploration of physical properties." data-de="Wissenschaftliche Anwendungen zur Symmetrieanalyse und zur Untersuchung physikalischer Eigenschaften.">Scientific applications for symmetry analysis and the exploration of physical properties.</p>
+      </div>
+    </div>
+    <div id="tools-grid" class="tools-grid"><!-- TOOLS --></div><div id="tools-more" class="more" hidden></div>
+  </section>
+
+  <!-- Library -->
+  <section class="section" id="library">
+    <div class="library">
+      <div class="library-copy">
+        <h2 data-en="symcrys Library" data-de="symcrys-Bibliothek">symcrys Library</h2>
+        <p data-en="The shared computational foundation for crystallographic symmetry: one Rust core, with Python and TypeScript bindings. Explore groups, Wyckoff positions, crystal forms and property tensors." data-de="Die gemeinsame rechnerische Grundlage für kristallographische Symmetrie: ein Rust-Kern mit Python- und TypeScript-Bindings. Gruppen, Wyckoff-Positionen, Kristallformen und Eigenschaftstensoren.">The shared computational foundation for crystallographic symmetry: one Rust core, with Python and TypeScript bindings. Explore groups, Wyckoff positions, crystal forms and property tensors.</p>
+        <div class="install-grid">
+          <a class="install" href="https://crates.io/crates/symcrys"><strong>Rust</strong><code>cargo add symcrys</code></a>
+          <a class="install" href="https://pypi.org/project/symcrys/"><strong>Python</strong><code>pip install symcrys</code></a>
+          <a class="install" href="https://www.npmjs.com/package/symcrys"><strong>TypeScript</strong><code>npm i symcrys</code></a>
+        </div>
+        <div class="actions">
+          <a class="button" href="https://manganite.github.io/symcrys/" data-en="Documentation →" data-de="Dokumentation →">Documentation →</a>
+          <a href="https://manganite.github.io/symcrys/getting-started.html" data-en="Quickstart" data-de="Schnellstart">Quickstart</a>
+          <a href="https://manganite.github.io/symcrys/reference/index.html">API</a>
+          <a href="https://github.com/manganite/symcrys">GitHub</a>
+        </div>
+      </div>
+      <div class="code-box">
+        <div class="code-toolbar">
+          <div class="code-tabs" role="group" aria-label="Example language" data-en-label="Example language" data-de-label="Sprache des Beispiels">
+            <button data-code="rust" aria-pressed="false">Rust</button>
+            <button data-code="python" aria-pressed="true">Python</button>
+            <button data-code="typescript" aria-pressed="false">TypeScript</button>
+          </div>
+          <button class="copy" id="copy" data-en="Copy" data-de="Kopieren">Copy</button>
+        </div>
+        <pre tabindex="0"><code id="snippet"><!-- CODE --></code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section about" id="about">
+    <div>
+      <h2 data-en="About symcrys" data-de="Über symcrys">About symcrys</h2>
+      <p data-en="Developed by Thomas Lottermoser, ETH Zurich, Department of Materials, drawing on crystallography teaching and research in symmetry and nonlinear optics." data-de="Entwickelt von Thomas Lottermoser, ETH Zürich, Departement Materialwissenschaft, aus der Kristallographie-Lehre und der Forschung an Symmetrie und nichtlinearer Optik.">Developed by Thomas Lottermoser, ETH Zurich, Department of Materials, drawing on crystallography teaching and research in symmetry and nonlinear optics.</p>
+      <p data-en="Built with the help of Claude, an AI tool by Anthropic." data-de="Mit Hilfe von Claude, einem KI-Werkzeug von Anthropic, entstanden.">Built with the help of Claude, an AI tool by Anthropic.</p>
+    </div>
+    <div class="actions">
+      <a href="https://github.com/manganite/symcrys/blob/main/CITATION.cff" data-en="How to cite" data-de="Zitieren">How to cite</a>
+    </div>
+    </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>symcrys · Thomas Lottermoser</span>
+    <span data-en="No cookies, no analytics. Language and theme are stored only in your browser. Hosted by Cloudflare, which processes connection data such as your IP address to deliver the page." data-de="Keine Cookies, keine Webanalyse. Sprache und Darstellung werden nur in deinem Browser gespeichert. Gehostet bei Cloudflare, das zum Ausliefern der Seite Verbindungsdaten wie deine IP-Adresse verarbeitet.">No cookies, no analytics. Language and theme are stored only in your browser. Hosted by Cloudflare, which processes connection data such as your IP address to deliver the page.</span>
+    <div>
+      <a href="https://github.com/manganite/symcrys/blob/main/LICENSE" data-en="MIT License (Library)" data-de="MIT-Lizenz (Bibliothek)">MIT License (Library)</a>
+      <a href="https://github.com/manganite">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<!-- SCRIPT -->
+</body>
+</html>
