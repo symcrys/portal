@@ -47,7 +47,9 @@ organisation: [symcrys/.github](https://github.com/symcrys/.github).
 - Never commit to `main`: a short-lived branch, then a pull request.
 - The description of a pull request says what changes and why, what was verified and what not, and,
   under "Review", tier, last reviewed commit, findings and what was done about each.
-- Merging and publishing only on the maintainer's OK.
+- Merging, releases, tags and publishing only on the maintainer's OK.
+- Releases follow Semantic Versioning, with a `CHANGELOG.md`; the public site changes only with a
+  release.
 
 ## Review
 

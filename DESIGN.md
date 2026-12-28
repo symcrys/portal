@@ -7,4 +7,4 @@ here. This file holds only what is specific to the portal.
 - Icons: `public/icons/`, copies of `design/icons/` in symcrys/.github.
 - The family colours and type are set at the top of the style sheet in `src/template.html`.
 - The header and the banner are dark blue in both modes and carry the wordmark "symcrys".
-- Each entry shows the icon of its app.
+- The cards of apps and tools show the icon of their app.

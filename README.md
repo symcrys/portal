@@ -28,10 +28,11 @@ Search appears from 9 entries, the topic view from 4 teaching modules or a modul
 
 ## Link addresses
 
-`/` is English, `/?lang=de` German.
+`/?lang=de` opens German, `/?lang=en` English; `/` opens the language chosen last, else English. Sections:
+`#teaching`, `#tools`, `#library`, `#about`.
 
 ## Publishing
 
 The Cloudflare worker `symcrys-portal` serves `dist/` as static files on the custom domain `symcrys.org`
-(`wrangler.jsonc`). Publishing is by hand and only on the maintainer's OK: `npx wrangler deploy` with a Cloudflare
-token.
+(`wrangler.jsonc`). Publishing is by hand and only on the maintainer's OK: `npx wrangler@4.176.0 deploy` with a
+Cloudflare token. The first version was uploaded through the Cloudflare API.
