@@ -31,8 +31,9 @@ Search appears from 9 entries, the topic view from 4 teaching modules or a modul
 `/?lang=de` opens German, `/?lang=en` English; `/` opens the language chosen last, else English. Sections:
 `#teaching`, `#tools`, `#library`, `#about`.
 
-Links to an app in both languages follow the language of the page; the German ones carry `?lang=de`, which the app
-stores as its own choice.
+For an app in both languages, the links of the German view carry `?lang=de`, which the app stores as its own
+choice; the links of the English view carry no language, so the app opens in the language last chosen there, else
+English.
 
 ## Publishing
 
