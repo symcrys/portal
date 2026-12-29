@@ -108,23 +108,31 @@
    "resources": [
     {
      "kind": "app",
-     "lang": "de",
-     "url": "https://manganite.github.io/plane-groups/"
+     "url": {
+      "en": "https://symcrys.org/plane-groups/",
+      "de": "https://symcrys.org/plane-groups/?lang=de"
+     }
     },
     {
      "kind": "script",
-     "lang": "de",
-     "url": "https://manganite.github.io/plane-groups/skript.html"
+     "url": {
+      "en": "https://symcrys.org/plane-groups/notes.html",
+      "de": "https://symcrys.org/plane-groups/notes.de.html?lang=de"
+     }
     },
     {
      "kind": "quiz",
-     "lang": "de",
-     "url": "https://manganite.github.io/plane-groups/quiz.html"
+     "url": {
+      "en": "https://symcrys.org/plane-groups/quiz.html",
+      "de": "https://symcrys.org/plane-groups/quiz.html?lang=de"
+     }
     },
     {
      "kind": "help",
-     "lang": "de",
-     "url": "https://manganite.github.io/plane-groups/hilfe.html"
+     "url": {
+      "en": "https://symcrys.org/plane-groups/help.html",
+      "de": "https://symcrys.org/plane-groups/help.html?lang=de"
+     }
     }
    ]
   },

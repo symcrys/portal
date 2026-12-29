@@ -16,7 +16,7 @@ View `dist/` with any static file server.
 
 | Path | What |
 |---|---|
-| `src/catalog.json` | the entries: apps, scripts, quizzes, tools, library |
+| `src/catalog.json` | the entries: apps, scripts, quizzes, tools, library; a `url` may be one per language (`{en, de}`) |
 | `src/template.html`, `src/extra.css` | page and styles |
 | `src/render.js` | cards and lists; used by the build and in the browser |
 | `src/runtime.js` | language, theme, tabs, search |
@@ -30,6 +30,9 @@ Search appears from 9 entries, the topic view from 4 teaching modules or a modul
 
 `/?lang=de` opens German, `/?lang=en` English; `/` opens the language chosen last, else English. Sections:
 `#teaching`, `#tools`, `#library`, `#about`.
+
+Links to an app in both languages follow the language of the page; the German ones carry `?lang=de`, which the app
+stores as its own choice.
 
 ## Publishing
 
