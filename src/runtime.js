@@ -93,6 +93,8 @@ q('#search-query').oninput=renderSearch;q('#search-topic').onchange=renderSearch
 q('#search-clear').onclick=()=>{q('#search-query').value='';q('#search-topic').value='';q('#search-kind').value='';renderSearch();q('#search-query').focus()};
 q('#resource-only').onclick=()=>chooseView('topics');
 q('#copy').onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(EXAMPLES[mode].raw);ok=true}catch{const t=document.createElement('textarea');t.value=EXAMPLES[mode].raw;document.body.append(t);t.select();try{ok=document.execCommand('copy')}catch{}t.remove()}q('#copy').textContent=ok?tr(lang,'Copied','Kopiert'):tr(lang,'Not copied','Nicht kopiert');setTimeout(()=>q('#copy').textContent=q('#copy').dataset[lang],1500)};
+// A phone as the apps define it: touch is the primary pointer and the shorter side of the screen is below 600 px.
+if(matchMedia('(pointer:coarse)').matches&&Math.min(screen.width,screen.height)<600)document.documentElement.setAttribute('data-phone','');
 q('#search-toggle').hidden=!showSearch(projects);
 const systemDark=matchMedia('(prefers-color-scheme:dark)');
 const startTheme=()=>storage.get('symcrys-portal-theme')??(systemDark.matches?'dark':'light');

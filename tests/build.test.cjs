@@ -6,8 +6,10 @@ assert(!r.matches(s,c,'stereographic','magnetic','quiz'));
 assert(r.appCard(s,c,'en').includes('hreflang="de"'));
 // One address per language: the German view opens the German page.
 const pg=c.projects.find(p=>p.id==='plane-groups'),hrefs=l=>[...r.appCard(pg,c,l).matchAll(/href="([^"]+)"/g)].map(x=>x[1]),base='https://symcrys.org/plane-groups/';
-assert.deepEqual(hrefs('en'),['','notes.html','quiz.html','help.html'].map(f=>base+f));
-assert.deepEqual(hrefs('de'),['?lang=de','notes.de.html?lang=de','quiz.html?lang=de','help.html?lang=de'].map(f=>base+f));
+assert.deepEqual(hrefs('en'),['','#m=group&amp;learn=1','notes.html','quiz.html','help.html'].map(f=>base+f));
+assert.deepEqual(hrefs('de'),['?lang=de','?lang=de#m=group&amp;learn=1','notes.de.html?lang=de','quiz.html?lang=de','help.html?lang=de'].map(f=>base+f));
+// Both ways into the app are buttons; the second one is the one a phone hides.
+assert(r.appCard(pg,c,'en').includes('class="button button--secondary" data-kind="learn"'));
 const root=require('node:path').join(__dirname,'..');
 cp.execFileSync(process.execPath,['tools/build.cjs'],{cwd:root});
 const html=fs.readFileSync(root+'/dist/index.html','utf8'),staticHtml=html.slice(0,html.lastIndexOf('<script>'));

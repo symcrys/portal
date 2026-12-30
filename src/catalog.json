@@ -114,6 +114,13 @@
      }
     },
     {
+     "kind": "learn",
+     "url": {
+      "en": "https://symcrys.org/plane-groups/#m=group&learn=1",
+      "de": "https://symcrys.org/plane-groups/?lang=de#m=group&learn=1"
+     }
+    },
+    {
      "kind": "script",
      "url": {
       "en": "https://symcrys.org/plane-groups/notes.html",

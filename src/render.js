@@ -2,7 +2,7 @@
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const local = (v,l) => typeof v==='object' && v ? (v[l]??v.en??v.de??'') : (v??'');
 const tr = (l,en,de)=>l==='de'?de:en;
-const labels = {app:['App','App'],script:['Script','Skript'],quiz:['Quiz','Quiz'],help:['Help','Hilfe'],tool:['Tool','Tool'],source:['GitHub','GitHub'],reference:['Reference tables','Referenztabellen'],documentation:['Documentation','Dokumentation']};
+const labels = {app:['App','App'],learn:['Learn','Lernen'],script:['Script','Skript'],quiz:['Quiz','Quiz'],help:['Help','Hilfe'],tool:['Tool','Tool'],source:['GitHub','GitHub'],reference:['Reference tables','Referenztabellen'],documentation:['Documentation','Dokumentation']};
 const kinds = {apps:'app',scripts:'script',quizzes:'quiz'};
 const label = (r,l)=>local(r.label,l)|| (labels[r.kind]||[r.kind,r.kind])[l==='de'?1:0];
 const langs = {de:'DE',en:'EN'};
@@ -18,14 +18,18 @@ function status(p,l) {
   return '<span class="demo-pill">'+esc(p.status==='experimental'?tr(l,'Experimental','Experimentell'):tr(l,'Planned','Geplant'))+'</span>';
 }
 // A url is one address, or one per language ({en, de}) where the target has both.
+// data-kind="learn": hidden on a phone (runtime.js), where the app has no such area.
 function link(r,p,l,primary=false) {
   const url=local(r.url,l);
   const suffix=r.lang?' <small class="resource-lang" aria-label="'+esc(r.lang==='de'?tr(l,'German','Deutsch'):tr(l,'English','Englisch'))+'">'+esc(langs[r.lang]||r.lang.toUpperCase())+'</small>':'';
   const text=primary?(r.kind==='app'?tr(l,'Open app','App öffnen'):r.kind==='tool'?tr(l,'Open tool','Tool öffnen'):label(r,l))+' →':label(r,l);
   if(p.preview||!urlAllowed(url))return '<span class="'+(primary?'unavailable':'muted-resource')+'" title="'+esc(tr(l,'Not available','Nicht verfügbar'))+'">'+esc(primary?tr(l,'Preview only','Nur Vorschau'):label(r,l))+suffix+'</span>';
-  return '<a'+(primary?' class="button"':'')+' href="'+esc(url)+'"'+(r.lang?' hreflang="'+esc(r.lang)+'"':'')+'>'+esc(text)+suffix+'</a>';
+  const cls=primary?' class="button'+(r.kind==='learn'?' button--secondary':'')+'"':'';
+  return '<a'+cls+(r.kind==='learn'?' data-kind="learn"':'')+' href="'+esc(url)+'"'+(r.lang?' hreflang="'+esc(r.lang)+'"':'')+'>'+esc(text)+suffix+'</a>';
 }
 const resources=(p,kind)=>p.resources.filter(r=>r.kind===kind);
+// The ways into an app, shown as buttons on its card.
+const isEntry=r=>r.kind==='app'||r.kind==='learn';
 function picture(p,c,l,cls){
   const v=p.visual,src=v&&c.assets[v.asset];
   if(src)return '<div class="'+cls+'"><img src="'+esc(src)+'" alt="'+esc(local(v.alt,l))+'" loading="lazy">'+(cls==='art'&&p.symbol?'<small>'+esc(p.symbol)+'</small>':v.caption?'<small>'+esc(local(v.caption,l))+'</small>':'')+'</div>';
@@ -33,7 +37,7 @@ function picture(p,c,l,cls){
   return '';
 }
 function appCard(p,c,l){
-  return '<article class="project">'+picture(p,c,l,'art')+'<div class="project-body"><h3>'+esc(local(p.title,l))+status(p,l)+'</h3><p>'+esc(local(p.desc,l))+'</p><div class="project-launch">'+resources(p,'app').map(r=>link(r,p,l,true)).join('')+'</div></div><div class="project-links">'+p.resources.filter(r=>r.kind!=='app').map(r=>link(r,p,l)).join('')+'</div></article>';
+  return '<article class="project">'+picture(p,c,l,'art')+'<div class="project-body"><h3>'+esc(local(p.title,l))+status(p,l)+'</h3><p>'+esc(local(p.desc,l))+'</p><div class="project-launch">'+p.resources.filter(isEntry).map(r=>link(r,p,l,true)).join('')+'</div></div><div class="project-links">'+p.resources.filter(r=>!isEntry(r)).map(r=>link(r,p,l)).join('')+'</div></article>';
 }
 function toolCard(p,c,l){
   const visual=picture(p,c,l,'tool-visual');

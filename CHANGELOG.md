@@ -4,6 +4,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- Symmetry in the Plane has a second button, Learn, which leads to the learning units of the app. It
+  is not shown on a phone, where the app has no units.
+
 ## [0.2.0] - 2026-12-30
 
 ### Changed
