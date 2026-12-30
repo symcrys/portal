@@ -14,9 +14,10 @@ function validate(c){
   if(!p.title.en||!p.title.de||!p.desc.en||!p.desc.de)throw Error('Missing translation '+p.id);
   if(p.visual&&!c.assets[p.visual.asset])throw Error('Unknown visual '+p.id);
   for(const r of p.resources){
-   if(r.url!==null&&!/^https:\/\/[^\s<>]+$/i.test(r.url))throw Error('Invalid URL '+p.id);
-   if(p.status==='published'&&!r.url)throw Error('Published resource without URL '+p.id);
-   if(p.preview&&r.url)throw Error('Preview resource must not link out '+p.id);
+   const perLang=r.url&&typeof r.url==='object',urls=perLang?[r.url.en,r.url.de]:[r.url];
+   if(urls.some(u=>(perLang||u!==null)&&!/^https:\/\/[^\s<>]+$/i.test(u)))throw Error('Invalid URL '+p.id);
+   if(p.status==='published'&&!urls.every(Boolean))throw Error('Published resource without URL '+p.id);
+   if(p.preview&&urls.some(Boolean))throw Error('Preview resource must not link out '+p.id);
   }
  }
 }

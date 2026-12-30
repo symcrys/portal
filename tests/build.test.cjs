@@ -4,10 +4,14 @@ const s=c.projects.find(p=>p.id==='stereography');
 assert(r.matches(s,c,'stereographische','point','script'));
 assert(!r.matches(s,c,'stereographic','magnetic','quiz'));
 assert(r.appCard(s,c,'en').includes('hreflang="de"'));
+// One address per language: the German view opens the German page.
+const pg=c.projects.find(p=>p.id==='plane-groups'),hrefs=l=>[...r.appCard(pg,c,l).matchAll(/href="([^"]+)"/g)].map(x=>x[1]),base='https://symcrys.org/plane-groups/';
+assert.deepEqual(hrefs('en'),['','notes.html','quiz.html','help.html'].map(f=>base+f));
+assert.deepEqual(hrefs('de'),['?lang=de','notes.de.html?lang=de','quiz.html?lang=de','help.html?lang=de'].map(f=>base+f));
 const root=require('node:path').join(__dirname,'..');
 cp.execFileSync(process.execPath,['tools/build.cjs'],{cwd:root});
 const html=fs.readFileSync(root+'/dist/index.html','utf8'),staticHtml=html.slice(0,html.lastIndexOf('<script>'));
-for(const p of c.projects){assert(staticHtml.includes(r.esc(p.title.en)),p.id);for(const res of p.resources)assert(staticHtml.includes('href="'+r.esc(res.url)+'"'),res.url)}
+for(const p of c.projects){assert(staticHtml.includes(r.esc(p.title.en)),p.id);for(const res of p.resources){const u=r.local(res.url,'en');assert(staticHtml.includes('href="'+r.esc(u)+'"'),u)}}
 const ids=[...staticHtml.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);assert.equal(ids.length,new Set(ids).size);
 assert(!/portal-concept|scale-toggle|Demo</.test(staticHtml));
 // Thresholds, independent of the number of real entries.

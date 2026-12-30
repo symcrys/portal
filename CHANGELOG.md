@@ -4,6 +4,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- Symmetry in the Plane links to the new app at symcrys.org/plane-groups/, which is in English and
+  German. Links from the German view open it in German; links from the English view open it in the
+  language last chosen there, else English.
+
 ## [0.1.0] - 2026-12-28
 
 ### Added

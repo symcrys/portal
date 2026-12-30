@@ -17,11 +17,13 @@ function status(p,l) {
   if(p.status==='published') return '';
   return '<span class="demo-pill">'+esc(p.status==='experimental'?tr(l,'Experimental','Experimentell'):tr(l,'Planned','Geplant'))+'</span>';
 }
+// A url is one address, or one per language ({en, de}) where the target has both.
 function link(r,p,l,primary=false) {
+  const url=local(r.url,l);
   const suffix=r.lang?' <small class="resource-lang" aria-label="'+esc(r.lang==='de'?tr(l,'German','Deutsch'):tr(l,'English','Englisch'))+'">'+esc(langs[r.lang]||r.lang.toUpperCase())+'</small>':'';
   const text=primary?(r.kind==='app'?tr(l,'Open app','App öffnen'):r.kind==='tool'?tr(l,'Open tool','Tool öffnen'):label(r,l))+' →':label(r,l);
-  if(p.preview||!urlAllowed(r.url))return '<span class="'+(primary?'unavailable':'muted-resource')+'" title="'+esc(tr(l,'Not available','Nicht verfügbar'))+'">'+esc(primary?tr(l,'Preview only','Nur Vorschau'):label(r,l))+suffix+'</span>';
-  return '<a'+(primary?' class="button"':'')+' href="'+esc(r.url)+'"'+(r.lang?' hreflang="'+esc(r.lang)+'"':'')+'>'+esc(text)+suffix+'</a>';
+  if(p.preview||!urlAllowed(url))return '<span class="'+(primary?'unavailable':'muted-resource')+'" title="'+esc(tr(l,'Not available','Nicht verfügbar'))+'">'+esc(primary?tr(l,'Preview only','Nur Vorschau'):label(r,l))+suffix+'</span>';
+  return '<a'+(primary?' class="button"':'')+' href="'+esc(url)+'"'+(r.lang?' hreflang="'+esc(r.lang)+'"':'')+'>'+esc(text)+suffix+'</a>';
 }
 const resources=(p,kind)=>p.resources.filter(r=>r.kind===kind);
 function picture(p,c,l,cls){
