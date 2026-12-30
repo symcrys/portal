@@ -21,6 +21,8 @@ const module_=(i,app=true)=>({sections:['teaching'],resources:app?[{kind:'app'}]
 const n=k=>Array.from({length:k},(_,i)=>module_(i));
 assert(!r.showSearch(n(8)));assert(r.showSearch(n(9)));
 assert(!r.showTopics(n(3)));assert(r.showTopics(n(4)));assert(r.showTopics([module_(0,false)]));
+// The phone rule needs both halves: the mark set in the browser and the style that hides by it.
+assert(html.includes("setAttribute('data-phone','')")&&html.includes(':root[data-phone] [data-kind="learn"]{display:none}'));
 // Every local file the page refers to is in dist/.
 for(const [,a,b] of html.matchAll(/(?:src|href)="((?:icons|fonts)\/[^"]+)"|url\((fonts\/[^)]+)\)/g))assert(fs.existsSync(root+'/dist/'+(a??b)),a??b);
 for(const a of Object.values(c.assets))assert(fs.existsSync(root+'/dist/'+a),a);
