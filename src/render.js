@@ -2,7 +2,7 @@
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const local = (v,l) => typeof v==='object' && v ? (v[l]??v.en??v.de??'') : (v??'');
 const tr = (l,en,de)=>l==='de'?de:en;
-const labels = {app:['App','App'],script:['Script','Skript'],quiz:['Quiz','Quiz'],help:['Help','Hilfe'],tool:['Tool','Tool'],source:['GitHub','GitHub'],reference:['Reference tables','Referenztabellen'],documentation:['Documentation','Dokumentation']};
+const labels = {app:['App','App'],script:['Script','Skript'],quiz:['Quiz','Quiz'],help:['Help','Hilfe'],tool:['Tool','Tool'],source:['GitHub','GitHub'],documentation:['Documentation','Dokumentation']};
 const kinds = {apps:'app',scripts:'script',quizzes:'quiz'};
 const label = (r,l)=>local(r.label,l)|| (labels[r.kind]||[r.kind,r.kind])[l==='de'?1:0];
 const langs = {de:'DE',en:'EN'};

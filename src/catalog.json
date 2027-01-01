@@ -29,7 +29,8 @@
  "assets": {
   "stereography": "icons/stereographic-projection.svg",
   "planeGroups": "icons/plane-groups.svg",
-  "birss": "icons/birss.svg"
+  "birss": "icons/birss.svg",
+  "birssTables": "icons/birss-tables.svg"
  },
  "projects": [
   {
@@ -178,14 +179,49 @@
       "de": "GitHub"
      },
      "url": "https://github.com/manganite/birss-app"
+    }
+   ]
+  },
+  {
+   "id": "birss-tables",
+   "sections": [
+    "tools"
+   ],
+   "topics": [
+    "tensors",
+    "magnetic"
+   ],
+   "status": "published",
+   "title": {
+    "en": "Birss Tables",
+    "de": "Birss Tables"
+   },
+   "desc": {
+    "en": "Which components of a material tensor the symmetry of a crystal allows: tables for the crystallographic and magnetic point groups, after R. R. Birss.",
+    "de": "Welche Komponenten eines Materialtensors die Symmetrie eines Kristalls erlaubt: Tabellen für die kristallographischen und magnetischen Punktgruppen nach R. R. Birss."
+   },
+   "detail": {
+    "en": "Crystal classes · Magnetic groups · Tensors by form or effect · Dot diagrams",
+    "de": "Kristallklassen · Magnetische Gruppen · Tensoren nach Form oder Effekt · Punktdiagramme"
+   },
+   "visual": {
+    "asset": "birssTables",
+    "alt": {
+     "en": "Icon: dot diagram",
+     "de": "Zeichen: Punktdiagramm"
+    }
+   },
+   "resources": [
+    {
+     "kind": "tool",
+     "url": {
+      "en": "https://symcrys.org/birss-tables/",
+      "de": "https://symcrys.org/birss-tables/?lang=de"
+     }
     },
     {
-     "kind": "reference",
-     "label": {
-      "en": "Reference tables",
-      "de": "Referenztabellen"
-     },
-     "url": "https://github.com/manganite/birss-app/tree/main/birss-tables"
+     "kind": "source",
+     "url": "https://github.com/symcrys/birss-tables"
     }
    ]
   },
