@@ -10,6 +10,9 @@ assert.deepEqual(hrefs('en'),['','#learn=1','notes.html','quiz.html','help.html'
 assert.deepEqual(hrefs('de'),['?lang=de','?lang=de#learn=1','notes.de.html?lang=de','quiz.html?lang=de','help.html?lang=de'].map(f=>base+f));
 // Both ways into the app are buttons; the second one is the one a phone hides.
 assert(r.appCard(pg,c,'en').includes('class="button button--secondary" data-kind="learn"'));
+const bt=c.projects.find(p=>p.id==='birss-tables'),tool=l=>[...r.toolCard(bt,c,l).matchAll(/href="([^"]+)"/g)].map(x=>x[1]),repo='https://github.com/symcrys/birss-tables';
+assert.deepEqual(tool('en'),['https://symcrys.org/birss-tables/',repo]);
+assert.deepEqual(tool('de'),['https://symcrys.org/birss-tables/?lang=de',repo]);
 const root=require('node:path').join(__dirname,'..');
 cp.execFileSync(process.execPath,['tools/build.cjs'],{cwd:root});
 const html=fs.readFileSync(root+'/dist/index.html','utf8'),staticHtml=html.slice(0,html.lastIndexOf('<script>'));

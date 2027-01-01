@@ -9,6 +9,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Symmetry in the Plane has a second button, Learn, which leads to the learning units of the app. It
   is not shown on a phone, where the app has no units.
 
+## [0.3.0] - 2027-01-01
+
+### Added
+
+- A card for Birss Tables, the tables of the components of material tensors at
+  symcrys.org/birss-tables/. Links from the German view open it in German.
+
+### Removed
+
+- The link "Reference tables" on the card of the Birss app, which led to the source files of the
+  tables in the repository of that app.
+
 ## [0.2.0] - 2026-12-30
 
 ### Changed
@@ -24,6 +36,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - First version of the portal: teaching apps with scripts and quizzes, the Birss app and the library
   `symcrys`, in English and German.
 
-[Unreleased]: https://github.com/symcrys/portal/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/symcrys/portal/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/symcrys/portal/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/symcrys/portal/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/symcrys/portal/releases/tag/v0.1.0
