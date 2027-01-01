@@ -4,6 +4,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- A card for Birss Tables, the tables of the components of material tensors at
+  symcrys.org/birss-tables/. Links from the German view open it in German.
+
+### Removed
+
+- The link "Reference tables" on the card of the Birss app, which led to the source files of the
+  tables in the repository of that app.
+
 ## [0.2.0] - 2026-12-30
 
 ### Changed
