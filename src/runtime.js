@@ -64,6 +64,8 @@ function setLanguage(l){
   q('#language').textContent=l==='en'?'DE':'EN';q('#language').setAttribute('aria-label',tr(l,'DE – auf Deutsch wechseln','EN – switch to English'));
   q('#search-toggle').setAttribute('aria-label',tr(l,'Search catalogue','Katalog durchsuchen'));
   q('#search-toggle').title=tr(l,'Search catalogue','Katalog durchsuchen');
+  // The legal page opens in the language shown here, also when it came from the address only.
+  q('#legal-link').href='legal?lang='+l;
   updateThemeButton();fillFilters();refresh();chooseCode(mode);
 }
 function updateThemeButton(){

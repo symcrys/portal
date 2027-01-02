@@ -4,6 +4,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- A page with legal notice and privacy statement at `/legal`, linked in the footer.
+
+### Changed
+
+- Browsers are no longer asked to report failed requests to Cloudflare: Network Error Logging of
+  symcrys.org is switched off.
+
 ## [0.3.0] - 2027-01-01
 
 ### Added
