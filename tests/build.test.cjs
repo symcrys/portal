@@ -6,8 +6,10 @@ assert(!r.matches(s,c,'stereographic','magnetic','quiz'));
 assert(r.appCard(s,c,'en').includes('hreflang="de"'));
 // One address per language: the German view opens the German page.
 const pg=c.projects.find(p=>p.id==='plane-groups'),hrefs=l=>[...r.appCard(pg,c,l).matchAll(/href="([^"]+)"/g)].map(x=>x[1]),base='https://symcrys.org/plane-groups/';
-assert.deepEqual(hrefs('en'),['','notes.html','quiz.html','help.html'].map(f=>base+f));
-assert.deepEqual(hrefs('de'),['?lang=de','notes.de.html?lang=de','quiz.html?lang=de','help.html?lang=de'].map(f=>base+f));
+assert.deepEqual(hrefs('en'),['','#learn=1','notes.html','quiz.html','help.html'].map(f=>base+f));
+assert.deepEqual(hrefs('de'),['?lang=de','?lang=de#learn=1','notes.de.html?lang=de','quiz.html?lang=de','help.html?lang=de'].map(f=>base+f));
+// Both ways into the app are buttons; the second one is the one a phone hides.
+assert(r.appCard(pg,c,'en').includes('class="button button--secondary" data-kind="learn"'));
 const bt=c.projects.find(p=>p.id==='birss-tables'),tool=l=>[...r.toolCard(bt,c,l).matchAll(/href="([^"]+)"/g)].map(x=>x[1]),repo='https://github.com/symcrys/birss-tables';
 assert.deepEqual(tool('en'),['https://symcrys.org/birss-tables/',repo]);
 assert.deepEqual(tool('de'),['https://symcrys.org/birss-tables/?lang=de',repo]);
@@ -22,6 +24,8 @@ const module_=(i,app=true)=>({sections:['teaching'],resources:app?[{kind:'app'}]
 const n=k=>Array.from({length:k},(_,i)=>module_(i));
 assert(!r.showSearch(n(8)));assert(r.showSearch(n(9)));
 assert(!r.showTopics(n(3)));assert(r.showTopics(n(4)));assert(r.showTopics([module_(0,false)]));
+// The phone rule needs both halves: the mark set in the browser and the style that hides by it.
+assert(html.includes("setAttribute('data-phone','')")&&html.includes(':root[data-phone] [data-kind="learn"]{display:none}'));
 // Every local file the page refers to is in dist/.
 for(const [,a,b] of html.matchAll(/(?:src|href)="((?:icons|fonts)\/[^"]+)"|url\((fonts\/[^)]+)\)/g))assert(fs.existsSync(root+'/dist/'+(a??b)),a??b);
 for(const a of Object.values(c.assets))assert(fs.existsSync(root+'/dist/'+a),a);
