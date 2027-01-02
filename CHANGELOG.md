@@ -9,6 +9,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Symmetry in the Plane has a second button, Learn, which leads to the learning units of the app. It
   is not shown on a phone, where the app has no units.
 
+## [0.4.0] - 2027-01-02
+
+### Added
+
+- A page with legal notice and privacy statement at `/legal`, linked in the footer.
+
+### Changed
+
+- Browsers are no longer asked to report failed requests to Cloudflare: Network Error Logging of
+  symcrys.org is switched off.
+
 ## [0.3.0] - 2027-01-01
 
 ### Added
@@ -36,7 +47,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - First version of the portal: teaching apps with scripts and quizzes, the Birss app and the library
   `symcrys`, in English and German.
 
-[Unreleased]: https://github.com/symcrys/portal/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/symcrys/portal/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/symcrys/portal/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/symcrys/portal/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/symcrys/portal/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/symcrys/portal/releases/tag/v0.1.0

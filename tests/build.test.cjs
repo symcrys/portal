@@ -29,4 +29,10 @@ assert(html.includes("setAttribute('data-phone','')")&&html.includes(':root[data
 // Every local file the page refers to is in dist/.
 for(const [,a,b] of html.matchAll(/(?:src|href)="((?:icons|fonts)\/[^"]+)"|url\((fonts\/[^)]+)\)/g))assert(fs.existsSync(root+'/dist/'+(a??b)),a??b);
 for(const a of Object.values(c.assets))assert(fs.existsSync(root+'/dist/'+a),a);
+// The legal page: both languages, the shared style sheet, every local file in dist/.
+const legal=fs.readFileSync(root+'/dist/legal.html','utf8');
+assert(staticHtml.includes('href="legal"'));
+assert(legal.includes('<article lang="en">')&&legal.includes('<article lang="de">')&&legal.includes('@font-face'));
+assert(!legal.includes('<!-- STYLE -->'),'style marker left in the legal page');
+for(const [,a] of legal.matchAll(/(?:src|href)="((?:icons|fonts)\/[^"]+)"/g))assert(fs.existsSync(root+'/dist/'+a),a);
 console.log('PASS');

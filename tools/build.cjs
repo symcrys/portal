@@ -47,5 +47,9 @@ template=template.replace('</style>','.resource-only{color:var(--link);backgroun
 const dist=path.dirname(out);
 if(!outputArg)fs.rmSync(dist,{recursive:true,force:true});
 fs.mkdirSync(dist,{recursive:true});fs.writeFileSync(out,template);
+// The legal page shares the style sheet of the front page.
+const style=template.slice(template.indexOf('<style>'),template.indexOf('</style>')+8);
+if(!read('legal.html').includes('<!-- STYLE -->'))throw Error('Missing template marker <!-- STYLE -->');
+fs.writeFileSync(path.join(dist,'legal.html'),read('legal.html').replace('<!-- STYLE -->',()=>style));
 fs.cpSync(path.join(root,'public'),dist,{recursive:true});
 console.log('Built '+out+' with '+all.length+' projects');
