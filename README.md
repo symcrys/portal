@@ -10,7 +10,7 @@ Node 22 or later, no dependencies.
     npm test
     npm run build     # dist/
 
-View `dist/` with any static file server.
+View `dist/` with any static file server; the link `legal` needs one that serves `legal.html` for `/legal`, as Cloudflare does.
 
 ## Structure
 
