@@ -7,7 +7,7 @@ students of an introductory course in crystallography, or with a comparable back
 
 ## What it does
 
-- Leads to the teaching apps and directly to their scripts and quizzes.
+- Leads to the teaching apps and directly to their learning units, scripts and quizzes.
 - Leads to the scientific tools.
 - Presents the library `symcrys` with installation, documentation and an example.
 

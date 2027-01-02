@@ -38,6 +38,9 @@ For an app in both languages, the links of the German view carry `?lang=de`, whi
 choice; the links of the English view carry no language, so the app opens in the language last chosen there, else
 English.
 
+A resource of the kind `learn` leads into the learning area of an app (`#learn=1`, which keeps the visitor's
+state there) and is hidden on a phone, where the app has no such area.
+
 ## Publishing
 
 The Cloudflare worker `symcrys-portal` serves `dist/` as static files on the custom domain `symcrys.org`
