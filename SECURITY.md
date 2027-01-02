@@ -12,7 +12,7 @@ Helpful are browser and device, and the steps that show the problem.
 ## What the page assumes
 
 - A static web page: no server code, no account, no cookies. The web host (Cloudflare) receives the
-  usual request data; Network Error Logging of the zone lets browsers report failed requests to it.
+  usual request data. Network Error Logging of the zone is off.
 - Stored in the browser, and only after a click: `symcrys-portal-lang` and `symcrys-portal-theme`.
 - Nothing is loaded from third parties: no fonts, scripts or analytics.
 - Values from the address and from storage are untrusted: only the known languages and themes are
