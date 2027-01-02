@@ -61,23 +61,38 @@
    "resources": [
     {
      "kind": "app",
-     "lang": "de",
-     "url": "https://manganite.github.io/stereography/"
+     "url": {
+      "en": "https://symcrys.org/stereographic-projection/",
+      "de": "https://symcrys.org/stereographic-projection/?lang=de"
+     }
+    },
+    {
+     "kind": "learn",
+     "url": {
+      "en": "https://symcrys.org/stereographic-projection/#learn=1",
+      "de": "https://symcrys.org/stereographic-projection/?lang=de#learn=1"
+     }
     },
     {
      "kind": "script",
-     "lang": "de",
-     "url": "https://manganite.github.io/stereography/skript.html"
+     "url": {
+      "en": "https://symcrys.org/stereographic-projection/notes.html",
+      "de": "https://symcrys.org/stereographic-projection/notes.de.html?lang=de"
+     }
     },
     {
      "kind": "quiz",
-     "lang": "de",
-     "url": "https://manganite.github.io/stereography/quiz.html"
+     "url": {
+      "en": "https://symcrys.org/stereographic-projection/quiz.html",
+      "de": "https://symcrys.org/stereographic-projection/quiz.html?lang=de"
+     }
     },
     {
      "kind": "help",
-     "lang": "de",
-     "url": "https://manganite.github.io/stereography/hilfe.html"
+     "url": {
+      "en": "https://symcrys.org/stereographic-projection/help.html",
+      "de": "https://symcrys.org/stereographic-projection/help.html?lang=de"
+     }
     }
    ]
   },

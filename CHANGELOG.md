@@ -4,6 +4,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- Stereographic Projection links to the new app at symcrys.org/stereographic-projection/, which is in English
+  and German. Links from the German view open it in German; links from the English view open it in the
+  language last chosen there, else English. The earlier German app stays at its address; what it saved in the browser
+  is not carried over.
+
+### Added
+
+- Stereographic Projection has a second button, Learn, which leads to the learning units of the app. It is
+  not shown on a phone, where the app has no units.
+
 ## [0.4.0] - 2027-01-02
 
 ### Added
